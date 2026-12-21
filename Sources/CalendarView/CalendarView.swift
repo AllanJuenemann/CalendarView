@@ -97,6 +97,9 @@ public struct CalendarView: UIViewRepresentable {
 		let calendarView = UICalendarView()
 		calendarView.delegate = context.coordinator
 		
+		// prevent days from adjacent months becoming visible on larger screens
+		calendarView.setContentHuggingPriority(.defaultHigh, for: .horizontal)
+		
 		// must use low compression resistance for horizontal padding and frame modifiers to work properly
 		calendarView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 		
